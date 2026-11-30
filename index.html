@@ -4,274 +4,524 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drehmer &amp; Feldmann Advogados</title>
-<meta name="description" content="Assessoria jurídica em empreendimentos imobiliários e leilões. Drehmer &amp; Feldmann Advogados, Porto Alegre/RS.">
+<meta name="description" content="Assessoria jurídica empresarial nas áreas tributária, societária, trabalhista, imobiliária e de sucessões. Drehmer &amp; Feldmann Advogados, Porto Alegre/RS.">
 <meta property="og:title" content="Drehmer &amp; Feldmann Advogados">
-<meta property="og:description" content="Assessoria jurídica em empreendimentos imobiliários e leilões.">
+<meta property="og:description" content="Assessoria jurídica empresarial nas áreas tributária, societária, trabalhista, imobiliária e de sucessões.">
 <meta property="og:locale" content="pt_BR">
-<style>body{margin:0}img{max-width:100%}</style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;500&family=Hanken+Grotesk:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap">
 <style>
-/* Layout: uma coluna estreita de leitura, alinhada à esquerda, com rótulos de seção numa margem lateral em telas largas. */
+/* Layout: painéis grandes de cantos arredondados sobre um fundo cinza-azulado, logo e menu em pílulas fixas,
+   círculos com as áreas na abertura. Títulos em serifa leve, rótulos em mono, botões em pílula. */
 :root {
-  /* Tema único e claro, por escolha: a logo é azul-ardósia sobre branco. */
+  /* Fundo branco nos painéis por necessidade: a logo tem fundo branco opaco. Ardósia da logo, azul-aço e azul-gelo. */
+  --page: #E8ECF0;
   --bg: #FFFFFF;
-  --surface: #F5F6F8;
-  --ink: #1D232B;
-  --muted: #5B6470;
-  --rule: #DCE0E5;
-  --accent: #3F4B5C;
+  --tint: #F1F4F8;
+  --ice: #DFE7EF;
+  --ink: #18202B;
+  --muted: #566170;
+  --rule: #DDE2E8;
+  --accent: #3F4B5B;
+  --accent-ink: #2C3643;
+  --steel: #4A6A8C;
+  --steel-soft: #C3D3E3;
+  --on-dark: #DCE6F0;
   --display: "Spectral", Georgia, "Times New Roman", serif;
-  --body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --body: "Hanken Grotesk", "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius: 1.75rem;
   color-scheme: light;
+  interpolate-size: allow-keywords;
 }
-
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--body);
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  margin: 0; background: var(--page); color: var(--ink);
+  font-family: var(--body); font-size: 1.0625rem; line-height: 1.6;
 }
-.wrap {
-  max-width: 62rem;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 3rem);
-}
+.wrap { max-width: 68rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 3rem); }
 a { color: var(--accent); text-underline-offset: 0.2em; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a:hover { color: var(--steel); }
+:focus-visible { outline: 2px solid var(--steel); outline-offset: 3px; }
 p { margin: 0; }
-h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; }
+em { font-style: italic; }
 
-/* Cabeçalho */
-.top {
-  display: flex; flex-wrap: wrap; align-items: center;
-  justify-content: space-between; gap: 1.25rem 2rem;
-  padding-block: 1.75rem;
-  border-bottom: 1px solid var(--rule);
+/* Painéis */
+.panel { margin: 0.5rem; border-radius: var(--radius); overflow: hidden; padding-block: clamp(3.5rem, 9vw, 6.5rem); }
+.panel.white { background: var(--bg); }
+.panel.ice { background: var(--ice); }
+.panel.dark { background: var(--accent-ink); color: #FFFFFF; }
+.panel.dark a { color: var(--on-dark); }
+.panel.dark .lede, .panel.dark .contact .k { color: var(--on-dark); }
+.panel.dark .eyebrow { color: var(--steel-soft); }
+.panel.dark .contact div { border-top-color: rgba(255, 255, 255, 0.22); }
+.eyebrow { font-family: var(--mono); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--steel); }
+.head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.head h2 { font-size: clamp(1.875rem, 4.4vw, 3rem); font-weight: 300; line-height: 1.12; letter-spacing: -0.01em; max-width: 22ch; }
+.lede { max-width: 58ch; color: var(--muted); font-size: 1.125rem; }
+
+/* Logo e menu em pílulas fixas */
+.bar { position: fixed; z-index: 10; top: calc(0.75rem + env(safe-area-inset-top, 0px)); left: 0; right: 0; pointer-events: none; }
+.bar .wrap { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; max-width: none; padding-inline: calc(0.5rem + 0.75rem); }
+.pill { pointer-events: auto; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px); border-radius: 999px; box-shadow: 0 0 0 1px rgba(24, 32, 43, 0.07), 0 6px 20px rgba(24, 32, 43, 0.08); }
+.brand { display: block; line-height: 0; padding: 0.7rem 1.25rem; }
+.brand img { display: block; width: 12rem; max-width: 100%; height: auto; }
+.menu { display: flex; align-items: center; gap: 0.25rem; padding: 0.35rem; font-family: var(--mono); font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.menu a { color: var(--ink); text-decoration: none; padding: 0.6rem 1rem; border-radius: 999px; transition: background-color 0.2s ease; }
+.menu a:hover { background: var(--tint); color: var(--ink); }
+.menu a.cta { background: var(--accent); color: #FFFFFF; }
+.menu a.cta:hover { background: var(--accent-ink); color: #FFFFFF; }
+.menu-toggle { display: none; }
+@media (max-width: 52rem) {
+  .brand img { width: 9rem; }
+  .brand { padding: 0.65rem 1rem; }
+  html.js .menu-toggle { pointer-events: auto; display: block; font: inherit; font-family: var(--mono); font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); border: 0; cursor: pointer; padding: 0.95rem 1.25rem; }
+  .bar .right { display: grid; justify-items: end; gap: 0.5rem; }
+  html.js .menu { display: none; flex-direction: column; align-items: stretch; border-radius: 1.5rem; padding: 0.5rem; }
+  html.js .menu.open { display: flex; }
+  .menu a { padding: 0.8rem 1.1rem; }
+  html:not(.js) .menu { flex-wrap: wrap; border-radius: 1.5rem; }
 }
-.brand { display: block; line-height: 0; }
-.brand img { display: block; width: 15rem; max-width: 100%; height: auto; }
-.top nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.9375rem; }
-.top nav a { color: var(--muted); text-decoration: none; }
-.top nav a:hover { color: var(--accent); text-decoration: underline; }
 
 /* Abertura */
-.hero { padding-block: clamp(3.5rem, 10vw, 7rem) clamp(3rem, 8vw, 5.5rem); }
-.hero h1 {
-  font-size: clamp(2.125rem, 5.4vw, 3.5rem);
-  line-height: 1.12; letter-spacing: -0.01em;
-  max-width: 19ch;
+.hero { padding-block: clamp(7rem, 16vw, 11rem) clamp(3rem, 7vw, 5rem); background: var(--ice); position: relative; }
+.hero .wrap { display: grid; gap: 3rem 2rem; align-items: center; }
+@media (min-width: 60rem) { .hero .wrap { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+.hero h1 { font-size: clamp(2.5rem, 6.4vw, 4.75rem); font-weight: 300; line-height: 1.05; letter-spacing: -0.02em; }
+.hero p.sub { margin-top: 1.75rem; max-width: 46ch; font-size: clamp(1.0625rem, 2vw, 1.25rem); color: var(--accent); }
+.actions { margin-top: 2.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+.btn {
+  display: inline-block; background: var(--accent); color: #FFFFFF; text-decoration: none; border-radius: 999px;
+  padding: 0.85rem 2rem; font-family: var(--display); font-size: 1.375rem; line-height: 1.2;
+  transition: background-color 0.2s ease;
 }
-.hero p {
-  margin-top: 1.75rem; max-width: 56ch;
-  font-size: 1.1875rem; color: var(--muted);
+.btn:hover { background: var(--accent-ink); color: #FFFFFF; }
+.panel.dark .btn { background: #FFFFFF; color: var(--accent-ink); }
+.panel.dark .btn:hover { background: var(--steel-soft); color: var(--accent-ink); }
+.link-dot { font-family: var(--mono); font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 0.7rem; }
+.link-dot::before { content: ""; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--ink); transition: background-color 0.2s ease; }
+.link-dot:hover { color: var(--steel); }
+.link-dot:hover::before { background: var(--steel); }
+
+.credit {
+  margin: 0; padding: 0.15rem 1.25rem 0.25rem; text-align: center;
+  font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.03em; line-height: 1.5; color: var(--muted);
+}
+/* Quadro como fundo da abertura */
+.hero { overflow: hidden; }
+.hero .wrap { position: relative; z-index: 1; display: block; max-width: none; padding-left: clamp(1.25rem, 7vw, 9rem); }
+.hero .copy { max-width: 30rem; }
+.hero-art {
+  position: absolute; inset: 0; z-index: 0; background-repeat: no-repeat;
+  background-image: image-set(url("caminhante-lg.webp") type("image/webp"), url("caminhante-lg.jpg") type("image/jpeg"));
+  background-size: auto max(215%, 128vw); background-position: 0 53%;
+}
+.hero-art::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(223, 231, 239, 0.96) 0%, rgba(223, 231, 239, 0.86) 32%, rgba(223, 231, 239, 0) 54%);
+}
+@media (min-width: 87.5rem) { .hero-art { background-position: 0 50%; } }
+@media (min-width: 106rem) { .hero-art { background-position: 0 46%; } }
+@media (min-width: 131rem) { .hero-art { background-position: 0 43%; } }
+@media (min-width: 156rem) { .hero-art { background-position: 0 41%; } }
+@media (min-width: 60rem) { .hero { min-height: min(58rem, calc(100vh - 1rem)); min-height: min(58rem, calc(100svh - 1rem)); display: flex; align-items: center; } .hero .wrap { width: 100%; } }
+@media (max-width: 59.99rem) {
+  .hero { padding-bottom: clamp(20rem, 78vw, 30rem); }
+  .hero-art { background-image: image-set(url("caminhante.webp") type("image/webp"), url("caminhante.jpg") type("image/jpeg")); background-size: 100% auto; background-position: 50% 100%; }
+  .hero-art::after { background: linear-gradient(180deg, rgba(223, 231, 239, 0.97) 0%, rgba(223, 231, 239, 0.9) 45%, rgba(223, 231, 239, 0) 72%); }
 }
 
-/* Seções: rótulo na margem, conteúdo na coluna */
-section {
-  display: grid; gap: 1.25rem 3rem;
-  grid-template-columns: minmax(0, 1fr);
-  padding-block: clamp(2.75rem, 7vw, 4.5rem);
-  border-top: 1px solid var(--rule);
+/* Áreas: lista que abre no lugar */
+.areas { border-top: 1px solid var(--rule); }
+details.area { border-bottom: 1px solid var(--rule); }
+details.area summary {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; align-items: center;
+  gap: 0.5rem 2rem; padding-block: 1.75rem; cursor: pointer; list-style: none;
 }
-@media (min-width: 52rem) {
-  section { grid-template-columns: 11rem minmax(0, 1fr); }
+details.area summary::-webkit-details-marker { display: none; }
+details.area summary h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 400; line-height: 1.15; transition: color 0.2s ease; }
+details.area summary .gist { color: var(--muted); font-size: 1rem; }
+details.area summary::after {
+  content: "+"; font-family: var(--display); font-size: 2rem; line-height: 1; color: var(--steel);
+  transition: transform 0.3s ease;
 }
-.label {
-  font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.09em;
-  text-transform: uppercase; color: var(--accent);
-  padding-top: 0.5rem;
+details.area[open] summary::after { transform: rotate(45deg); }
+details.area summary:hover h2 { color: var(--steel); }
+@media (max-width: 46rem) {
+  details.area summary { grid-template-columns: minmax(0, 1fr) auto; }
+  details.area summary .gist { grid-column: 1; grid-row: 2; }
+  details.area summary::after { grid-column: 2; grid-row: 1 / span 2; }
 }
-.content { min-width: 0; display: grid; gap: 2rem; }
-.content > h2 { font-size: clamp(1.625rem, 3.4vw, 2.125rem); line-height: 1.2; max-width: 26ch; }
-.lede { max-width: 60ch; color: var(--muted); }
-
-/* Frentes de atuação */
-.fronts { display: grid; gap: 2.25rem 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
-.front { display: grid; gap: 0.6rem; align-content: start; min-width: 0; }
-.front h3 { font-size: 1.3125rem; line-height: 1.3; }
-.front p { color: var(--muted); font-size: 1rem; }
-
-/* Etapas (sequência real de trabalho) */
-.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; counter-reset: s; max-width: 60ch; }
-.steps li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 0.75rem; counter-increment: s; }
-.steps li::before {
-  content: counter(s); font-family: var(--display); font-size: 1.3125rem;
-  color: var(--accent); line-height: 1.3;
+details.area::details-content {
+  block-size: 0; overflow: clip;
+  transition: block-size 0.4s ease, content-visibility 0.4s allow-discrete;
 }
-.steps h3 { font-size: 1.3125rem; line-height: 1.3; }
-.steps p { grid-column: 2; color: var(--muted); font-size: 1rem; margin-top: 0.35rem; }
-
-/* Lista de verificação do leilão */
-.check {
-  background: var(--surface); border: 1px solid var(--rule);
-  padding: clamp(1.25rem, 4vw, 2rem); max-width: 60ch;
-  display: grid; gap: 1rem;
-}
-.check h3 { font-size: 1.3125rem; line-height: 1.3; }
+details.area[open]::details-content { block-size: auto; }
+.body { padding-bottom: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 2.25rem; max-width: 58rem; }
+.body h3 { font-size: clamp(1.375rem, 2.4vw, 1.75rem); line-height: 1.25; }
+.body .sub { display: grid; gap: 1.5rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+.facets { display: grid; gap: 1.75rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.facet { display: grid; gap: 0.4rem; align-content: start; min-width: 0; }
+.facet h4 { font-size: 1.1875rem; line-height: 1.3; font-weight: 500; }
+.facet p, .plain li { color: var(--muted); font-size: 1rem; }
+.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.plain li { padding-left: 1.1rem; position: relative; }
+.plain li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 0.5rem; height: 1px; background: var(--steel); }
+.check { background: var(--tint); padding: clamp(1.25rem, 3.5vw, 2rem); display: grid; gap: 0.75rem; }
+.check h4 { font-size: 1.1875rem; font-weight: 500; }
 .check ul { list-style: none; margin: 0; padding: 0; display: grid; }
 .check li {
-  display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 0.25rem 1.25rem;
+  display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 0.2rem 1.5rem;
   padding-block: 0.7rem; border-top: 1px solid var(--rule); font-size: 1rem;
 }
 .check li span:last-child { color: var(--muted); }
-@media (max-width: 30rem) { .check li { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 34rem) { .check li { grid-template-columns: minmax(0, 1fr); } }
 
-/* Quem somos e contato */
-.people { display: grid; gap: 1.5rem 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
-.about { display: grid; gap: 1rem; max-width: 60ch; }
-.person { display: grid; gap: 0.2rem; }
+/* Método */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); counter-reset: s; }
+.steps li { display: grid; gap: 0.6rem; align-content: start; counter-increment: s; }
+.steps li::before { content: counter(s); font-family: var(--display); font-size: 2.25rem; font-weight: 300; color: var(--steel); line-height: 1; }
+.steps h3 { font-size: 1.375rem; }
+.steps p { color: var(--accent); font-size: 1rem; }
+
+/* Quem somos */
+.about { display: grid; gap: 1rem; max-width: 58ch; }
+.people { margin-top: 2.5rem; display: grid; gap: 1.5rem 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.person { display: grid; gap: 0.2rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .person strong { font-family: var(--display); font-weight: 500; font-size: 1.1875rem; }
 .person span { color: var(--muted); font-size: 0.9375rem; }
-.contact { display: grid; gap: 0.9rem; max-width: 60ch; }
-.contact div { display: grid; grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); gap: 0.15rem 1rem; }
-@media (max-width: 30rem) { .contact div { grid-template-columns: minmax(0, 1fr); } }
-.contact dt, .contact .k { color: var(--muted); font-size: 0.9375rem; }
+
+/* Contato */
+.contact { margin-top: 2.5rem; display: grid; gap: 0.9rem; max-width: 40rem; }
+.contact div { display: grid; grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); gap: 0.15rem 1rem; padding-top: 0.9rem; border-top: 1px solid var(--rule); }
+.contact .k { color: var(--muted); font-size: 0.9375rem; }
 .contact .v { overflow-wrap: anywhere; }
+@media (max-width: 30rem) { .contact div { grid-template-columns: minmax(0, 1fr); } }
 
-/* Campos a preencher: visíveis de propósito até serem substituídos */
-.todo { border-bottom: 1px dashed var(--accent); color: var(--accent); }
-
-footer {
-  border-top: 1px solid var(--rule);
-  padding-block: 2rem 3rem; color: var(--muted); font-size: 0.875rem;
-  display: grid; gap: 0.5rem; max-width: none;
-}
+footer { padding-block: 1.5rem 3rem; color: var(--muted); font-size: 0.875rem; }
+footer .wrap { display: grid; gap: 0.4rem; }
 footer p { max-width: 72ch; }
+
+/* Entrada suave ao rolar; o conteúdo já está visível sem script */
+html.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+html.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html.js .reveal { opacity: 1; transform: none; transition: none; }
+  details.area::details-content, details.area summary::after { transition: none; }
+}
 </style>
 </head>
 <body>
 
-<div class="wrap">
-
-  <header class="top">
-    <div class="brand"><img src="logo.png" alt="Drehmer &amp; Feldmann Advogados" width="490" height="66"></div>
-    <nav aria-label="Seções">
-      <a href="#atuacao">Atuação</a>
-      <a href="#metodo">Como trabalhamos</a>
-      <a href="#leiloes">Leilões</a>
-      <a href="#quem">Quem somos</a>
-      <a href="#contato">Contato</a>
-    </nav>
-  </header>
-
-  <main>
-    <div class="hero">
-      <h1>Assessoria jurídica em empreendimentos imobiliários e leilões.</h1>
-      <p>Para quem vai comprar na planta, entrar ou sair de uma sociedade de empreendimento, arrematar um imóvel ou resolver um conflito com a incorporadora.</p>
+<div class="bar">
+  <div class="wrap">
+    <a class="pill brand" href="#topo"><img src="logo.png" alt="Drehmer &amp; Feldmann Advogados" width="490" height="66"></a>
+    <div class="right">
+      <button class="pill menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="pill menu" id="menu" aria-label="Seções">
+        <a href="#atuacao">Atuação</a>
+        <a href="#metodo">Como trabalhamos</a>
+        <a href="#quem">Quem somos</a>
+        <a class="cta" href="#contato">Contato</a>
+      </nav>
     </div>
+  </div>
+</div>
 
-    <section id="atuacao">
-      <div class="label">Atuação</div>
-      <div class="content">
-        <h2>Quatro situações em que somos procurados.</h2>
-        <div class="fronts">
-          <div class="front">
-            <h3>Compra de imóvel na planta</h3>
-            <p>Análise do contrato, do registro de incorporação e do patrimônio de afetação antes da assinatura. Revisão de cláusulas de prazo, reajuste e rescisão.</p>
-          </div>
-          <div class="front">
-            <h3>Sociedades de empreendimento (SPE)</h3>
-            <p>Ingresso e retirada de sócios e investidores. Leitura do contrato social, dos aportes assumidos e das condições de saída quando o compromisso deixa de ser viável.</p>
-          </div>
-          <div class="front">
-            <h3>Leilões judiciais e extrajudiciais</h3>
-            <p>Exame do edital, da matrícula e do processo de origem antes do lance. Acompanhamento da arrematação, da carta e da imissão na posse.</p>
-          </div>
-          <div class="front">
-            <h3>Conflitos com a incorporadora</h3>
-            <p>Atraso de obra, obra paralisada, venda sem registro de incorporação, distrato e devolução de valores. Negociação e, quando necessário, ação judicial.</p>
-          </div>
+<main id="topo">
+  <section class="panel hero">
+    <div class="hero-art" role="img" aria-label="Pintura de um homem de costas, de pé sobre as rochas, diante de um mar de névoa entre montanhas."></div>
+    <div class="wrap">
+      <div class="copy">
+        <h1>Assessoria jurídica empresarial e imobiliária.</h1>
+        <p class="sub">Atuação nas áreas tributária, societária, trabalhista, imobiliária e de sucessões, para empresas, sócios, investidores e suas famílias. Começamos pela leitura dos documentos.</p>
+        <div class="actions">
+          <a class="btn" href="#contato">Fale conosco</a>
+          <a class="link-dot" href="#atuacao">Ver áreas de atuação</a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
+  <p class="credit">Caspar David Friedrich, <em>Der Wanderer über dem Nebelmeer</em>, c. 1817. Hamburger Kunsthalle.</p>
 
-    <section id="metodo">
-      <div class="label">Como trabalhamos</div>
-      <div class="content">
+  <section class="panel white" id="atuacao">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Atuação</span>
+        <h2>Cinco áreas, atendidas em conjunto.</h2>
+        <p class="lede">Orientação preventiva e atuação em processos administrativos e judiciais. Abra uma área para ver como atuamos.</p>
+      </div>
+
+      <div class="areas">
+
+        <details class="area reveal" id="tributario">
+          <summary>
+            <h2>Tributário empresarial</h2>
+            <span class="gist">Planejamento, defesa em autuações e transação de débitos.</span>
+          </summary>
+          <div class="body">
+            <ul class="plain">
+              <li>Enquadramento e regime de apuração: Simples Nacional, lucro presumido e lucro real.</li>
+              <li>Consultas e pareceres sobre operações, contratos e a reforma tributária.</li>
+              <li>Defesa em autuações e processos administrativos federais, estaduais e municipais.</li>
+              <li>Ações judiciais: mandado de segurança, anulatórias, repetição de indébito e execuções fiscais.</li>
+            </ul>
+            <div class="sub">
+              <h3 id="transacao">Transação tributária: regularizar débitos com a Fazenda Pública.</h3>
+              <p class="lede">A transação é um acordo previsto em lei entre o contribuinte e o ente credor para encerrar a discussão ou o pagamento de um débito em condições definidas. Cada modalidade tem requisitos, prazos e limites próprios, e a adesão tem consequências que precisam ser lidas antes.</p>
+              <div class="facets">
+                <div class="facet"><h4>Transação por adesão</h4><p>Propostas abertas por edital, com regras gerais. Verificamos se o débito se enquadra e se a adesão é o caminho adequado ao caso.</p></div>
+                <div class="facet"><h4>Transação individual</h4><p>Proposta construída para o caso concreto, com base na situação econômica da empresa e no histórico do débito.</p></div>
+                <div class="facet"><h4>Débitos em discussão</h4><p>Débitos com defesa administrativa ou ação judicial em curso. Analisamos o efeito do acordo sobre o que já foi discutido.</p></div>
+                <div class="facet"><h4>Execução fiscal e garantias</h4><p>Penhoras, garantias oferecidas e certidões de regularidade durante a negociação e depois dela.</p></div>
+              </div>
+              <div class="check">
+                <h4>O que examinamos antes de aderir</h4>
+                <ul>
+                  <li><span>Origem do débito</span><span>Lançamento, inscrição, prazos de decadência e de prescrição e eventuais vícios.</span></li>
+                  <li><span>Discussões em curso</span><span>A transação pode exigir desistência de defesas e renúncia ao direito discutido.</span></li>
+                  <li><span>Capacidade de pagamento</span><span>Entrada, parcelas e o impacto no caixa da empresa.</span></li>
+                  <li><span>Descumprimento</span><span>As hipóteses de rescisão do acordo e o que acontece com o débito se ele for rescindido.</span></li>
+                  <li><span>Garantias e penhoras</span><span>O que já está constrito e o que será mantido ou liberado.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="area reveal" id="societario">
+          <summary>
+            <h2>Societário</h2>
+            <span class="gist">Da constituição à saída dos sócios.</span>
+          </summary>
+          <div class="body">
+            <p class="lede">Boa parte dos conflitos entre sócios nasce do que o contrato social não previu. Atuamos na redação desses documentos e, quando o conflito já existe, na negociação e no processo.</p>
+            <div class="facets">
+              <div class="facet"><h4>Constituição e alterações</h4><p>Escolha do tipo societário, contrato social, alterações contratuais, atas e registro na Junta Comercial.</p></div>
+              <div class="facet"><h4>Acordo de sócios</h4><p>Administração, quóruns de decisão, distribuição de lucros, direito de preferência e regras para a entrada e a saída de sócios e herdeiros.</p></div>
+              <div class="facet"><h4>Retirada, exclusão e dissolução</h4><p>Retirada e exclusão de sócio, dissolução parcial, apuração e pagamento de haveres, por acordo ou em juízo.</p></div>
+              <div class="facet"><h4>Reorganizações e <em>holdings</em></h4><p>Incorporação, fusão, cisão e transformação. <em>Holdings</em> patrimoniais e familiares, com análise dos efeitos tributários.</p></div>
+              <div class="facet"><h4>Casamento e divórcio dos sócios</h4><p>Proteção das quotas diante do casamento, da união estável e do divórcio: pacto antenupcial e cláusulas do contrato social.</p></div>
+            </div>
+            <div class="check">
+              <h4>O que examinamos no contrato social</h4>
+              <ul>
+                <li><span>Administração</span><span>Quem administra, com quais poderes e com quais limites.</span></li>
+                <li><span>Decisões</span><span>Quóruns e matérias que dependem da concordância de todos os sócios.</span></li>
+                <li><span>Lucros</span><span>Critérios de distribuição e de retenção na empresa.</span></li>
+                <li><span>Saída de sócio</span><span>Hipóteses, forma de cálculo dos haveres e prazo de pagamento.</span></li>
+                <li><span>Falecimento e divórcio</span><span>Ingresso de herdeiros e efeitos sobre as quotas do cônjuge. <a href="#sucessoes">Ver sucessões</a>.</span></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <details class="area reveal" id="trabalhista">
+          <summary>
+            <h2>Trabalhista empresarial</h2>
+            <span class="gist">Assessoria à empresa empregadora e defesa em processos.</span>
+          </summary>
+          <div class="body">
+            <ul class="plain">
+              <li>Contratos de trabalho, jornada, remuneração e políticas internas.</li>
+              <li>Terceirização e contratação de prestadores de serviço, e os riscos de reconhecimento de vínculo.</li>
+              <li>Desligamentos, acordos e rescisões.</li>
+            </ul>
+            <div class="sub">
+              <h3 id="defesa-trabalhista">Defesa trabalhista: a empresa como reclamada ou autuada.</h3>
+              <p class="lede">Atuamos pela empresa empregadora. A defesa começa na organização dos documentos e das provas e segue conforme a fase em que o caso estiver.</p>
+              <div class="facets">
+                <div class="facet"><h4>Reclamações trabalhistas</h4><p>Contestação, audiência, produção de provas, cálculos e recursos, na Justiça do Trabalho.</p></div>
+                <div class="facet"><h4>Fiscalização do trabalho</h4><p>Notificações e autuações, com defesa e recurso na via administrativa.</p></div>
+                <div class="facet"><h4>Ministério Público do Trabalho</h4><p>Inquéritos civis, termos de ajustamento de conduta e ações coletivas.</p></div>
+                <div class="facet"><h4>Acordos e passivo</h4><p>Avaliação do passivo trabalhista da empresa e negociação de acordos, judiciais ou extrajudiciais.</p></div>
+              </div>
+              <div class="check">
+                <h4>O que pedimos logo no início</h4>
+                <ul>
+                  <li><span>Notificação ou petição</span><span>O prazo de defesa conta da notificação; a data é o primeiro dado que conferimos.</span></li>
+                  <li><span>Contrato e folha</span><span>Contrato de trabalho, registros de jornada, recibos de pagamento e termo de rescisão.</span></li>
+                  <li><span>Normas internas</span><span>Regulamentos, políticas, treinamentos e registros de entrega de equipamentos.</span></li>
+                  <li><span>Terceirizados</span><span>Contratos com prestadoras de serviço e comprovantes de fiscalização.</span></li>
+                  <li><span>Testemunhas</span><span>Quem pode confirmar a rotina de trabalho e a forma de contratação.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="area reveal" id="imobiliario">
+          <summary>
+            <h2>Imobiliário e leilões</h2>
+            <span class="gist">Compra na planta, SPEs, leilões e conflitos com incorporadoras.</span>
+          </summary>
+          <div class="body">
+            <div class="facets">
+              <div class="facet"><h4>Compra de imóvel na planta</h4><p>Análise do contrato, do registro de incorporação e do patrimônio de afetação antes da assinatura. Revisão de cláusulas de prazo, reajuste e rescisão.</p></div>
+              <div class="facet"><h4>Sociedades de empreendimento (SPE)</h4><p>Ingresso e retirada de sócios e investidores. Leitura do contrato social, dos aportes assumidos e das condições de saída quando o compromisso deixa de ser viável.</p></div>
+              <div class="facet"><h4>Leilões judiciais e extrajudiciais</h4><p>Exame do edital, da matrícula e do processo de origem antes do lance. Acompanhamento da arrematação, da carta e da imissão na posse.</p></div>
+              <div class="facet"><h4>Conflitos com a incorporadora</h4><p>Atraso de obra, obra paralisada, venda sem registro de incorporação, distrato e devolução de valores. Negociação e, quando necessário, ação judicial.</p></div>
+            </div>
+            <div class="sub">
+              <h3 id="litoral-sc">Imóveis na planta no litoral de Santa Catarina.</h3>
+              <p class="lede">Imóveis na planta no litoral catarinense, em cidades como Itapema, Meia Praia, Porto Belo e Balneário Camboriú, são muitas vezes comprados à distância, por investidores de outros estados, com base em projeções de valorização e de aluguel. As dúvidas mais comuns surgem na compra, no atraso da obra e na hora de sair do negócio.</p>
+              <div class="check">
+                <h4>O que examinamos</h4>
+                <ul>
+                  <li><span>Antes de assinar</span><span>Contrato, registro de incorporação, patrimônio de afetação e situação da incorporadora, conferidos mesmo quando a compra é feita à distância.</span></li>
+                  <li><span>Rentabilidade prometida</span><span>Projeções de aluguel por temporada ou de <em>pool</em> hoteleiro são estimativas. Examinamos o que o contrato garante de fato e quem responde por isso.</span></li>
+                  <li><span>Atraso na entrega</span><span>A lei admite tolerância de até 180 dias. Passado esse prazo, o comprador pode pedir a resolução do contrato ou indenização.</span></li>
+                  <li><span>Desistência (distrato)</span><span>A Lei 13.786/2018 limita o que a incorporadora pode reter dos valores pagos, conforme haja ou não patrimônio de afetação.</span></li>
+                  <li><span>Revenda antes da entrega</span><span>Cessão do contrato, anuência da incorporadora, saldo devedor e custos da operação.</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="sub">
+              <h3 id="leiloes">O que examinamos antes de um lance.</h3>
+              <p class="lede">O preço de arrematação é só uma parte do custo. O restante está nos documentos, e convém conhecê-lo antes do leilão.</p>
+              <div class="check">
+                <h4>Itens da análise</h4>
+                <ul>
+                  <li><span>Matrícula atualizada</span><span>Quem é o proprietário, quais penhoras, hipotecas e alienações constam.</span></li>
+                  <li><span>Edital</span><span>Condições de pagamento, comissão do leiloeiro e o que o arrematante assume.</span></li>
+                  <li><span>Processo de origem</span><span>Intimações, recursos pendentes e outros pontos que possam anular a venda.</span></li>
+                  <li><span>Débitos do imóvel</span><span>Condomínio e IPTU em aberto, e quem responde por eles segundo o edital.</span></li>
+                  <li><span>Ocupação</span><span>Se há morador ou locatário e qual o caminho para a posse.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="area reveal" id="sucessoes">
+          <summary>
+            <h2>Sucessões e inventários</h2>
+            <span class="gist">Planejamento patrimonial e condução de inventários.</span>
+          </summary>
+          <div class="body">
+            <p class="lede">A sucessão vai acontecer; o que se decide é como. O planejamento começa na escolha do regime de bens e segue ao longo da vida. Com ele, a transmissão do patrimônio pode ser organizada com menos custo, menos tempo e menos conflito entre herdeiros e sócios. Quando não houve planejamento, o inventário precisa ser conduzido com o mesmo cuidado.</p>
+            <div class="facets">
+              <div class="facet"><h4>Pacto antenupcial e regime de bens</h4><p>Escolha do regime no casamento e contrato de convivência na união estável, com atenção às quotas e ações das empresas da família. Também a alteração do regime depois do casamento, que depende de autorização judicial.</p></div>
+              <div class="facet"><h4>Planejamento em vida</h4><p>Doações com reserva de usufruto, cláusulas de proteção do patrimônio doado e <em>holdings</em> familiares, sempre respeitando a parte reservada aos herdeiros necessários.</p></div>
+              <div class="facet"><h4>Testamentos</h4><p>Elaboração e revisão de testamentos, para dispor da parte disponível do patrimônio e registrar a vontade do titular com segurança.</p></div>
+              <div class="facet"><h4>Inventários e partilhas</h4><p>Inventário em cartório, quando os requisitos permitem, ou judicial. Levantamento dos bens, recolhimento do ITCMD, partilha e registro.</p></div>
+              <div class="facet"><h4>Falecimento de sócio</h4><p>O que o contrato social prevê: ingresso dos herdeiros, apuração e pagamento dos haveres ou continuidade da empresa com os sócios remanescentes.</p></div>
+            </div>
+            <div class="check">
+              <h4>O que examinamos em um planejamento</h4>
+              <ul>
+                <li><span>Patrimônio</span><span>Quais bens existem, em nome de quem estão e como estão registrados.</span></li>
+                <li><span>Família e regime de bens</span><span>Cônjuge ou companheiro, pacto antenupcial ou contrato de convivência, herdeiros necessários e os limites da parte disponível.</span></li>
+                <li><span>Empresas</span><span>Cláusulas do contrato social sobre sucessão, administração e saída de sócios.</span></li>
+                <li><span>Custos</span><span>ITCMD, emolumentos e o custo de cada caminho, em vida e no inventário.</span></li>
+                <li><span>Proteção</span><span>Cláusulas de incomunicabilidade, impenhorabilidade, inalienabilidade e reversão.</span></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="panel ice" id="metodo">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Como trabalhamos</span>
         <h2>Primeiro os documentos, depois a decisão.</h2>
-        <ol class="steps">
-          <li>
-            <h3>Leitura dos documentos</h3>
-            <p>Contrato, matrícula do imóvel, edital ou contrato social. O ponto de partida é o que está escrito e registrado.</p>
-          </li>
-          <li>
-            <h3>Parecer por escrito</h3>
-            <p>Os riscos encontrados e os caminhos possíveis, em linguagem direta, com o que cada um exige de tempo e de documentos.</p>
-          </li>
-          <li>
-            <h3>Atuação</h3>
-            <p>Negociação com a outra parte, medidas em cartório ou ação judicial, conforme o caminho que o cliente escolher.</p>
-          </li>
-        </ol>
       </div>
-    </section>
+      <ol class="steps">
+        <li class="reveal">
+          <h3>Leitura dos documentos</h3>
+          <p>Contratos, contrato social, notificações e autuações, matrículas e editais. O ponto de partida é o que está escrito e registrado.</p>
+        </li>
+        <li class="reveal">
+          <h3>Parecer por escrito</h3>
+          <p>Os riscos encontrados e os caminhos possíveis, em linguagem direta, com o que cada um exige de tempo e de documentos.</p>
+        </li>
+        <li class="reveal">
+          <h3>Atuação</h3>
+          <p>Negociação com a outra parte, defesa administrativa, medidas em cartório ou ação judicial, conforme o caminho que o cliente escolher.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-    <section id="leiloes">
-      <div class="label">Leilões</div>
-      <div class="content">
-        <h2>O que examinamos antes de um lance.</h2>
-        <p class="lede">O preço de arrematação é só uma parte do custo. O restante está nos documentos, e convém conhecê-lo antes do leilão.</p>
-        <div class="check">
-          <h3>Itens da análise</h3>
-          <ul>
-            <li><span>Matrícula atualizada</span><span>Quem é o proprietário, quais penhoras, hipotecas e alienações constam.</span></li>
-            <li><span>Edital</span><span>Condições de pagamento, comissão do leiloeiro e o que o arrematante assume.</span></li>
-            <li><span>Processo de origem</span><span>Intimações, recursos pendentes e outros pontos que possam anular a venda.</span></li>
-            <li><span>Débitos do imóvel</span><span>Condomínio e IPTU em aberto, e quem responde por eles segundo o edital.</span></li>
-            <li><span>Ocupação</span><span>Se há morador ou locatário e qual o caminho para a posse.</span></li>
-          </ul>
-        </div>
+  <section class="panel white" id="quem">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Quem somos</span>
+        <h2>Um escritório voltado a empresas e empresários.</h2>
       </div>
-    </section>
-
-    <section id="quem">
-      <div class="label">Quem somos</div>
-      <div class="content">
-        <h2>Drehmer &amp; Feldmann Advogados.</h2>
-        <div class="about">
-          <p>Somos um escritório de Porto Alegre voltado a empresas e empresários. Atuamos em empreendimentos imobiliários, advocacia tributária empresarial, trabalhista empresarial e planejamento patrimonial e sucessório.</p>
-          <p>Um negócio imobiliário raramente envolve uma área só. A compra de um imóvel, a entrada em uma sociedade de empreendimento ou uma arrematação têm efeitos societários, tributários e sucessórios, e por isso essas frentes trabalham juntas no mesmo caso.</p>
-        </div>
-        <div class="people">
-          <div class="person">
-            <strong>Frederico Luiz Streppel Drehmer</strong>
-            <span>Sócio · OAB/RS 89.062</span>
-          </div>
-          <div class="person">
-            <strong>Thiago Feldmann</strong>
-            <span>Sócio · OAB/RS 76.956</span>
-          </div>
-          <div class="person">
-            <strong>Camila Feldmann</strong>
-            <span>Advogada associada · OAB/RS 96.815</span>
-          </div>
-        </div>
+      <div class="about">
+        <p>Atuamos nas áreas tributária, societária, trabalhista empresarial e imobiliária, e em planejamento patrimonial e sucessório.</p>
+        <p>Os problemas de uma empresa raramente ficam em uma área só. Uma alteração societária tem efeitos tributários, um desligamento tem efeitos trabalhistas e fiscais, e um negócio imobiliário tem efeitos societários e sucessórios. Por isso essas frentes trabalham juntas no mesmo caso.</p>
       </div>
-    </section>
+      <div class="people">
+        <div class="person reveal"><strong>Frederico Luiz Streppel Drehmer</strong><span>Sócio · OAB/RS 89.062</span></div>
+        <div class="person reveal"><strong>Thiago Feldmann</strong><span>Sócio · OAB/RS 76.956</span></div>
+        <div class="person reveal"><strong>Camila Feldmann</strong><span>Advogada associada · OAB/RS 96.815</span></div>
+      </div>
+    </div>
+  </section>
 
-    <section id="contato">
-      <div class="label">Contato</div>
-      <div class="content">
+  <section class="panel dark" id="contato">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Contato</span>
         <h2>Fale conosco.</h2>
-        <p class="lede">Para uma primeira conversa, envie os documentos que tiver em mãos: contrato, matrícula ou edital.</p>
-        <div class="contact">
-          <div><span class="k">WhatsApp</span><span class="v"><a href="https://wa.me/5555999590975" target="_blank" rel="noopener">(55) 99959-0975</a></span></div>
-          <div><span class="k">E-mail</span><span class="v"><a href="mailto:camila.feldmann@defadvogados.adv.br">camila.feldmann@defadvogados.adv.br</a></span></div>
-          <div><span class="k">Telefone</span><span class="v"><a href="tel:+555130298454">(51) 3029-8454</a></span></div>
-          <div><span class="k">Endereço</span><span class="v">Av. Getúlio Vargas, 1151, sala 1106<br>Menino Deus, Porto Alegre/RS<br>CEP 90150-005</span></div>
-        </div>
+        <p class="lede">Para uma primeira conversa, envie os documentos que tiver em mãos: contrato, contrato social, notificação, autuação, matrícula ou edital.</p>
       </div>
-    </section>
-  </main>
+      <div class="actions"><a class="btn" href="https://wa.me/5555999590975" target="_blank" rel="noopener">Conversar pelo WhatsApp</a></div>
+      <div class="contact">
+        <div><span class="k">WhatsApp</span><span class="v">(55) 99959-0975</span></div>
+        <div><span class="k">E-mail</span><span class="v"><a href="mailto:frederico@defadvogados.adv.br">frederico@defadvogados.adv.br</a></span></div>
+        <div><span class="k">Telefone</span><span class="v"><a href="tel:+555130298454">(51) 3029-8454</a></span></div>
+        <div><span class="k">Endereço</span><span class="v">Av. Getúlio Vargas, 1151, sala 1106<br>Menino Deus, Porto Alegre/RS<br>CEP 90150-005</span></div>
+      </div>
+    </div>
+  </section>
+</main>
 
-  <footer>
+<footer>
+  <div class="wrap">
     <p>O conteúdo deste site tem caráter informativo e não substitui a consulta a um advogado.</p>
     <p>Drehmer &amp; Feldmann Advogados · OAB/RS 10.900</p>
     <p>Av. Getúlio Vargas, 1151, sala 1106, Menino Deus, Porto Alegre/RS · (51) 3029-8454</p>
-  </footer>
+  </div>
+</footer>
 
-</div>
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  function openFor(id) {
+    if (!id) return;
+    var t = document.getElementById(id);
+    if (!t) return;
+    var d = t.tagName === 'DETAILS' ? t : t.closest('details');
+    if (d) { d.open = true; setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
+  }
+  window.addEventListener('hashchange', function () { openFor(location.hash.slice(1)); });
+  if (location.hash) openFor(location.hash.slice(1));
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href').length > 1) { openFor(a.getAttribute('href').slice(1)); var m = document.getElementById('menu'); if (m) m.classList.remove('open'); }
+  });
+  var tg = document.querySelector('.menu-toggle'), mn = document.getElementById('menu');
+  if (tg && mn) tg.addEventListener('click', function () { var o = mn.classList.toggle('open'); tg.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+
+  var els = document.querySelectorAll('.reveal');
+  function showAll() { els.forEach(function (e) { e.classList.add('in'); }); }
+  if (!('IntersectionObserver' in window)) { showAll(); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+  setTimeout(showAll, 3000);
+})();
+</script>
 </body>
 </html>
